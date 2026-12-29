@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>考前三個決定</title>
-<meta name="claude:search" content="Interactive explainer in Traditional Chinese for an operations research class project. Three small optimization models run in the browser: which key points to write on a one-page reference sheet, which questions to double-check in a 180-minute linear algebra midterm, and how to spread study hours over a week. The viewer changes paper size, time, past exams used, writing speed and daily hours and sees the best plan change. Bold flat red, white, blue and yellow fields drawn to true scale.">
+<meta name="claude:search" content="Interactive explainer in Traditional Chinese for an operations research class project. Three small optimization models run in the browser: which key points to write on a one-page reference sheet, which questions to double-check in a 180-minute linear algebra midterm, and how to spend the last ten study hours across ten sections without a sheet.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
@@ -89,11 +89,11 @@ button[aria-pressed=true]{background:#fff;color:var(--red)}#which button[aria-pr
 </style>
 <section id="two">
   <div class="intro"><h2 id="h2"></h2>
-  <p>模擬考用 114-1 期中考，180 分鐘、100 分，帶的就是上面那張小抄。先把 10 題寫完，剩下的時間重算一次。方塊的寬是分鐘，高是每分鐘得分，所以<b>面積就是分數</b>。<i class="key" style="background:var(--blue)"></i>查小抄，<i class="key" style="background:var(--grey)"></i>小抄沒寫到、憑印象，<i class="key" style="background:var(--yel);outline:1.5px solid var(--line)"></i>驗算多拿的分數。</p></div>
+  <p>模擬考用 114-1 期中考，180 分鐘、100 分，考前沒有複習，帶的就是上面那張小抄。先把 10 題寫完，剩下的時間重算一次。方塊的寬是分鐘，高是每分鐘得分，所以<b>面積就是分數</b>。<i class="key" style="background:var(--blue)"></i>查小抄，<i class="key" style="background:var(--grey)"></i>小抄沒寫到、憑印象，<i class="key" style="background:var(--yel);outline:1.5px solid var(--line)"></i>驗算多拿的分數。</p></div>
   <div class="hall"><div class="bell"><span class="num">180</span>分鐘，鐘響</div>
     <div class="lane"><div class="lh"><b id="aName">照題號一路驗算</b><span class="num" id="aZ">84.5</span><span id="aT"></span></div><div class="bar" id="A" aria-hidden="true"></div></div>
     <div class="panel"><div class="chips" id="chips" role="group" aria-label="每一題要不要驗算，點一下就換"></div></div>
-    <div class="lane"><div class="lh"><b>模型：加分最快的先驗算</b><span class="num" id="mZ">87</span><span id="mT"></span></div><div class="bar" id="M" aria-hidden="true"></div></div>
+    <div class="lane"><div class="lh"><b>模型：加分最快的先驗算</b><span class="num" id="mZ">86.5</span><span id="mT"></span></div><div class="bar" id="M" aria-hidden="true"></div></div>
     <div class="panel" style="padding-top:22px"><div class="set">
       <div><b>帶哪張小抄進場</b><div class="row" id="which"><button data-w="0">不帶</button><button data-w="3">前三份考古題做的</button><button data-w="4">加入 114-1 的</button></div></div>
       <label for="K"><b>不看小抄，寫完一份要 <span class="num" id="tK">110</span> 分鐘</b><input type="range" id="K" min="90" max="160" step="5" value="110"></label></div>
@@ -101,29 +101,30 @@ button[aria-pressed=true]{background:#fff;color:var(--red)}#which button[aria-pr
   </div>
 </section>
 <style>
-#three{--gap:var(--blue);background:var(--blue);color:#fff}
-.plan{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}.plan .say{display:grid;gap:18px}
-.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,.8vw,12px)}
-.wh{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin-bottom:8px}.wh .num{font-size:clamp(44px,6vw,80px)}
-.d{position:relative;height:clamp(170px,19vw,240px);border-bottom:3px solid #fff}.d.set{cursor:ns-resize;touch-action:pan-y}
-.d.set::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to top,transparent 0 calc(33.333% - 1px),#ffffff40 calc(33.333% - 1px) 33.333%)}
-.s{position:absolute;inset-inline:0;background:#fff;color:var(--ink);font-size:14px;line-height:1.2;display:grid;place-content:center;text-align:center;overflow:hidden;border-top:2px solid var(--blue);transition:bottom .4s,height .4s;pointer-events:none}.s.w{background:var(--red);color:#fff;border-top:0}
-.dl{text-align:center;font-size:14px;line-height:1.35;padding-top:6px;min-height:3.2em}.dl b{display:block;background:var(--yel);color:#17181d}
-.hist{position:relative;height:150px;display:flex;align-items:flex-end;border-bottom:3px solid #fff;margin-top:10px}.hist i{flex:1;background:#fff;border-right:2px solid var(--blue)}.hist i.f{background:var(--red)}.hx{display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
-.many{margin-top:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}.hlab{position:absolute;bottom:100%;font-size:14px;line-height:1.3;white-space:nowrap}
-@media(max-width:900px){.plan,.many{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.s{font-size:13px;letter-spacing:-.04em}.s em,.s.w span{display:none}}
-.s em{font-style:normal;font-variant-numeric:tabular-nums}
+#three{--gap:var(--blue);background:var(--blue);color:#fff}#three h2{font-size:clamp(28px,3vw,40px)}#three .row button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.plan{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}.plan .say{display:grid;gap:18px}
+.wh{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin-bottom:14px}.wh .num{font-size:clamp(44px,6vw,80px)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,14px)}.dh{font-size:16px;line-height:1.35;margin-bottom:8px}.dh b{display:block}
+.dy{position:relative;transition:height .3s}
+.b{position:absolute;inset-inline:0;min-height:0;padding:0 8px;border:0;border-bottom:2px solid var(--blue);color:#17181d;font-size:15px;font-weight:400;line-height:1.3;display:flex;align-items:center;justify-content:center;gap:0 10px;overflow:hidden;white-space:nowrap}
+.b.two{flex-direction:column}.b:hover{background-color:transparent;filter:brightness(.94)}.b[aria-pressed=true]{outline:4px solid #fff;outline-offset:-1px;z-index:2}.b.s1{font-size:13px;line-height:1}
+.skip{margin-top:14px;font-size:16px;min-height:1.7em}.key2{display:inline-block;width:.85em;height:.85em;margin-right:.3em;vertical-align:-.06em}
+.hist{position:relative;height:150px;display:flex;align-items:flex-end;border-bottom:3px solid #fff;margin-top:10px}.hist i{flex:1;background:#fff;border-right:2px solid var(--blue)}.hx{display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
+.many{margin-top:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+@media(max-width:900px){.plan,.many{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.b{font-size:13px;letter-spacing:-.03em;padding:0 2px}.b.s1 em,.b.s2 em{display:none}}@media(max-width:380px){.b{font-size:12px}}
+.b em{font-style:normal;font-variant-numeric:tabular-nums}
 </style>
 <section id="three">
   <div class="plan">
-    <div class="say"><h2 id="h3">讀書計畫<wbr>一次定死，<wbr>效益少一半</h2>
-      <p>考前一週，每天能讀 1 到 3 小時，事先不知道。上排每天依實際時數重排；下排在一週前就定好，為了每天都做得到，只敢排 1 小時。紅色是沒用到的時間。</p>
-      <div class="row"><button id="draw">再抽一週</button><button id="full">每天都 3 小時</button></div><p style="font-size:15px">點上排的格子，也可以自己改當天的時數。</p></div>
-    <div><div class="wh"><b>每天重排</b><span class="num" id="rZ">58</span><span id="rT"></span></div><div class="wk" id="R"></div>
-      <div class="wh" style="margin-top:14px"><b>一次定死</b><span class="num" id="fZ">27</span><span id="fT"></span></div><div class="wk" id="F"></div></div>
+    <div class="say"><h2 id="h3">先每節讀過一遍，<wbr>再加強反矩陣</h2>
+      <p>換一種準備方式：不帶小抄，全靠讀書。這個情境是獨立的，沒有接上面兩個。格子的高就是讀書時間，<i class="key2" style="background:#fff"></i>讀過一遍，<i class="key2" style="background:var(--yel)"></i>加強。前面的小節讀過，才能讀後面的。</p>
+      <label for="T"><b>考前最後 3 天，總共讀 <span class="num" id="tT">10</span> 小時</b><input type="range" id="T" min="5" max="15" step="0.5" value="10"></label>
+      <div class="row"><button id="rule" aria-pressed="true">每節至少讀一遍</button><button id="ex3" aria-pressed="false">加入 114-1 考題</button></div></div>
+    <div><div class="wh"><b>不帶小抄，預估</b><span class="num" id="zS">87.5 分</span><span id="zT"></span></div>
+      <div class="days" id="days"></div><p class="skip" id="sec" aria-live="polite"></p></div>
   </div>
-  <div class="many"><div><b id="mAvg" style="font-size:20px;line-height:1.5;display:block"></b><button id="k1" style="margin-top:14px">換 1000 個不同的週</button></div>
-    <div><div class="hist" id="hist" role="img" aria-label="1000 週的讀書效益分布"></div><div class="hx" id="hx"></div></div></div>
+  <div class="many"><div><b id="mAvg" style="font-size:20px;line-height:1.5;display:block"></b><button id="k1" style="margin-top:14px">換 1000 組配分</button></div>
+    <div><div class="hist" id="hist" role="img" aria-label="1000 組配分的最佳分數分布"></div><div class="hx" id="hx"></div></div></div>
 </section>
 <style>
 #end{background:var(--yel);color:#17181d;padding-top:clamp(84px,9vw,120px)}#end::before{content:"";position:absolute;inset:0 0 auto;height:42px;background:linear-gradient(90deg,var(--red) 99.17%,var(--rest) 0)}.do .num{white-space:nowrap}.do{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:clamp(22px,4vw,60px)}.do .num{font-size:clamp(48px,5.4vw,76px);display:block}.do b{font-size:22px;line-height:1.4;display:block;margin:10px 0 6px}
@@ -134,16 +135,17 @@ button[aria-pressed=true]{background:#fff;color:var(--red)}#which button[aria-pr
   <div><span class="num">1 分鐘</span><b>先練習寫快一點，不是把字寫小</b><p>紙還空著快一半，剩下的 1 分鐘卻寫不完任何一個重點。</p></div>
   <div><span class="num">67 分</span><b>每考完一次，就把新考題加進去重算</b><p>114-1 出了四種前三份沒考過的題型，小抄只顧到 100 分裡的 67 分。加進去再做，顧得到 90 分。</p></div>
   <div><span class="num">75 分鐘</span><b>寫完剩下的時間，先驗算加分最快的題目</b><p>全部重算一次要 89 分鐘，還差 14 分鐘，一定要挑。</p></div>
-  <div><span class="num">每天</span><b>看今天有幾小時，再決定讀什麼</b><p>時間先給權重高的科目，也要趕在考試前讀完。</p></div>
+  <div><span class="num">10 節</span><b>不帶小抄的話，先每節讀過一遍，再加強</b><p>跳過前三份沒單獨考過的 3.2 和 3.3，114-1 會從 79.7 分掉到 73.5 分。</p></div>
 </div></section>
 <section id="data"><h2 style="font-size:28px">數字從哪來</h2>
   <table class="stack"><thead><tr><th>情境</th><th>這一頁解出來</th><th>GAMS 的答案</th><th>GAMS 1000 組：平均、最差</th></tr></thead><tbody>
   <tr><td data-l="情境">一　小抄</td><td data-l="這一頁" id="c1"></td><td data-l="GAMS">47.1</td><td data-l="1000 組">47.2、36.8</td></tr>
-  <tr><td data-l="情境">二　考試</td><td data-l="這一頁" id="c2"></td><td data-l="GAMS">87</td><td data-l="1000 組">86.8、84</td></tr>
-  <tr><td data-l="情境">三　讀書（每天 2 小時）</td><td data-l="這一頁" id="c3"></td><td data-l="GAMS">58</td><td data-l="1000 組">57.5、38.3</td></tr></tbody></table>
+  <tr><td data-l="情境">二　考試</td><td data-l="這一頁" id="c2"></td><td data-l="GAMS">86.5</td><td data-l="1000 組">86.4、84</td></tr>
+  <tr><td data-l="情境">三　讀書（10 小時）</td><td data-l="這一頁" id="c3"></td><td data-l="GAMS">87.5</td><td data-l="1000 組">87.7、86.8</td></tr></tbody></table>
   <p>三個模型都在瀏覽器裡重新求解，不是播放錄好的結果。每次抽到的參數不同，1000 次的結果會和 GAMS 差一點。</p>
   <p>重點來自線性代數講義第 1 章到 3.3 節。價值 = 111-1、113-1、113-2 期中考配分的中間值 × 看小抄能多拿幾成；加入 114-1 時改用四份。小抄每個單元最多 90 cm²，換紙時不變。</p>
   <p>配分照考卷。看小抄多拿幾成、面積、整理時間、每題得分和驗算的加分都是估的，還要組員確認。作答時間用實際考 114-1 的 100 到 120 分鐘校正；考試不能用計算機，所以驗算當作從頭重寫一次。</p>
+  <p>情境三把每一題對到講義的小節，配分用三份期中考最低和最高的中間值。同一節讀越久，多拿的分數越少；每節要讀多久照講義頁數估，常卡住的 1.2、2.4、3.1 多算五成。起點是組員的估計：沒讀大約 37 分，照頁數平均讀 10 小時大約 80 分。</p>
   <p>這裡假設考試准許每人帶一張自己整理的參考資料。</p></section>
 <script>
 {
@@ -171,7 +173,7 @@ function sheet(B,P,V){
   const s=ids.map(i=>KP[i-1]);return{ids,z,t:s.reduce((n,i)=>n+i.t,0),a:s.reduce((n,i)=>n+i.a,0)}}
 // scenario 2
 // memory points, sheet points, minutes from memory, minutes with the sheet, look-up minutes, points from checking, key points needed
-const Q=[['rank',2,6.5,19,17,1.5,3,[3]],['im',2.5,8,6,4,1,.5,[18]],['ker',2,8,8,7,2,1.5,[17]],['AB + CB',4.5,7,10,8,1,1,[11]],['T 的矩陣',4.5,8.5,13,11,2,2.5,[5]],['T 的 ker',2,8,10,9,1.5,1.5,[17]],['T 的 im',3,9,4,3,1,.5,[18]],['反矩陣',3,7.5,17,12,2.5,2.5,[16]],['線性獨立',3.5,7.5,10,9,1,2.5,[20]],['投影、反射',6.5,12,13,9,1.5,2,[6,7]]].map(([n,pm,pc,tm,tc,c,g,need],i)=>({id:i+1,n,pm,pc,tm,tc,c,g,need}));
+const Q=[['rank',2,6.5,19,17,1.5,2.5,[3]],['im',2.5,8,6,4,1,.5,[18]],['ker',2,8,8,7,2,1.5,[17]],['AB + CB',4.5,7,10,8,1,1,[11]],['T 的矩陣',4.5,8.5,13,11,2,2.5,[5]],['T 的 ker',2,8,10,9,1.5,1.5,[17]],['T 的 im',3,9,4,3,1,.5,[18]],['反矩陣',3,7.5,17,12,2.5,2.5,[16]],['線性獨立',3.5,7.5,10,9,1,2.5,[20]],['投影、反射',6.5,12,13,9,1.5,2,[6,7]]].map(([n,pm,pc,tm,tc,c,g,need],i)=>({id:i+1,n,pm,pc,tm,tc,c,g,need}));
 // f = writing speed (1 = 110 minutes without a sheet); checking means working the question out again
 const optOf=(q,mode,f)=>mode==='c'?{p:q.pc,t:q.tc*f+q.c}:mode==='m'?{p:q.pm,t:q.tm*f}:{p:0,t:0},chk=(q,f)=>q.tc*f;
 function exam(f,ids,D=180){ // exact: score DP (half points) keeping the least time for every score
@@ -179,20 +181,31 @@ function exam(f,ids,D=180){ // exact: score DP (half points) keeping the least t
   for(const q of Q){const can=q.need.every(i=>ids.includes(i)),nx=new Map();for(const [p,s] of map)for(const m of ['c','m','n']){if(m==='c'&&!can)continue;const o=optOf(q,m,f);
     for(const y of m==='n'?[0]:[0,1]){const P=p+2*(o.p+y*q.g),T=s.t+o.t+y*chk(q,f);if(T>D+1e-9)continue;const e=nx.get(P);if(!e||T<e.t-1e-9)nx.set(P,{t:T,m:s.m+m,y:s.y+y})}}map=nx}
   const z=Math.max(...map.keys());return{z:z/2,...map.get(z)}}
-// scenario 3: windows are nested (every subject starts on day 1), so greedy by weight is exact
-const SJ=[{n:'線代',w:5,l:2,u:6,e:7},{n:'MCDM',w:4,l:2,u:5,e:5},{n:'英文',w:2,l:1,u:3,e:3},{n:'管理',w:3,l:1.5,u:4,e:6}];
-function week(H){const C=d=>H.slice(0,d).reduce((a,b)=>a+b,0),y=SJ.map(s=>s.l);
-  const room=()=>[3,5,6,7].map(d=>[d,C(d)-SJ.reduce((n,s,i)=>n+(s.e<=d?y[i]:0),0)]);
-  if(room().some(r=>r[1]<-1e-9))return null;
-  for(const i of [0,1,3,2]){const r=Math.min(SJ[i].u-y[i],...room().filter(([d])=>d>=SJ[i].e).map(r=>r[1]));y[i]+=Math.max(0,r)}
-  // spread over the days, earliest exam first
-  const left=y.slice(),day=H.map(h=>{let r=h;const o=[];for(const i of [2,1,3,0]){const x=Math.min(r,left[i]);if(x>1e-9){o.push([i,x]);r-=x;left[i]-=x}}return o});
-  return{z:y.reduce((n,v,i)=>n+v*SJ[i].w,0),y,day}}
+// scenario 3: hours for the ten sections of the notes, no sheet. Everything is counted in 15-minute blocks
+// id, name, points in midterms 111-1, 113-1, 113-2, 114-1, learning time (h), first pass (blocks), sections needed first
+const SC=[['1.1','方程組',[0,0,0,0],.316505,1,[]],['1.2','Gauss-Jordan',[15,10,10,0],.949516,2,[0]],['1.3','解與 rank',[8,8,3,5],.738513,2,[1]],['2.1','線性轉換',[0,0,0,10],.77368,2,[2]],['2.2','投影、反射',[20,20,20,14],.77368,2,[3]],['2.3','矩陣乘法',[7,18,23,8],.562676,2,[3]],['2.4','反矩陣',[30,34,34,14],1.16052,2,[5]],['3.1','ker、im',[20,10,10,24],1.266022,2,[3]],['3.2','基底、獨立',[0,0,0,10],.703345,2,[7]],['3.3','維度',[0,0,0,15],.703345,2,[8]]].map(([k,n,e,tau,l,pre])=>({k,n,e,tau,l,pre}));
+const PAGES=[9,18,21,22,22,16,22,24,20,20],share=(c,b)=>1-.63*Math.exp(-b/4/c.tau),to100=w=>{const t=w.reduce((a,b)=>a+b,0);return w.map(v=>v*100/t)};
+const SPAN=n=>SC.map(c=>{const e=c.e.slice(0,n);return[Math.min(...e),Math.max(...e)]}),WT=n=>to100(SPAN(n).map(([a,b])=>(a+b)/2));
+const total=(b,w)=>SC.reduce((n,c,i)=>n+w[i]*share(c,b[i]),0),onLast=b=>total(b,SC.map(c=>c.e[3]));
+const BEFORE=SC.map((_,i)=>BEF(i));function BEF(j){return SC[j].pre.reduce((m,k)=>m|1<<k|BEF(k),0)}
+const OPEN=[];for(let m=0;m<1024;m++)if(SC.every((c,i)=>!(m>>i&1)||(BEFORE[i]&m)===BEFORE[i]))OPEN.push(m);
+// gains shrink block by block, so after the first pass a greedy fill is exact
+function study(T,w,all=true){let best=null;for(const m of all?[1023]:OPEN){const b=SC.map((c,i)=>m>>i&1&&(all||SC.some((_,j)=>m>>j&1&&BEFORE[j]>>i&1))?c.l:0);let left=T-b.reduce((a,c)=>a+c,0);if(left<0)continue;
+    if(m)for(;left>0;left--){let k=-1,g=-1;SC.forEach((c,i)=>{if(m>>i&1){const d=w[i]*(share(c,b[i]+1)-share(c,b[i]));if(d>g+1e-12){g=d;k=i}}});b[k]++}
+    const z=total(b,w);if(!best||z>best.z+1e-9)best={z,b}}return best}
+// put the blocks on three days: fewest (section, day) pairs, early sections first; a section waits for the ones it needs
+function days(b,H){let best={c:1/0};const plan=[];
+  (function go(d,rem,read,c){if(c>=best.c)return;if(d===H.length){if(rem.every(v=>!v))best={c,p:plan.map(q=>q.slice())};return}
+    const it=SC.map((_,i)=>i).filter(i=>rem[i]);
+    for(let m=1;m<1<<it.length;m++){const s=it.filter((_,j)=>m>>j&1),sum=s.reduce((n,i)=>n+rem[i],0);if(sum<H[d])continue;const over=sum-H[d];
+      for(const cut of over?s:[-1]){if(cut>=0&&rem[cut]<=over)continue;const x=SC.map((_,i)=>s.includes(i)?rem[i]-(i===cut?over:0):0),got=x.map((v,i)=>b[i]-rem[i]+v);
+        if(!s.every(i=>SC[i].pre.every(j=>got[j]>=SC[j].l)))continue;
+        plan.push(x);go(d+1,rem.map((v,i)=>v-x[i]),got,c+s.length+s.reduce((n,i)=>n+.00025*(10-i)*(d+1)*x[i],0));plan.pop()}}})(0,b.slice(),0,0);return best.p}
 const $=i=>document.getElementById(i),near=(a,b)=>Math.abs(a-b)<1e-6;
 const NOTE={1:'游標是 0 就換列 → 整列除成 1 → 同一行其他都消成 0 → 往右下移',2:'沒有領導 1 的變數設成 s、t，再寫成 x = s(…) + t(…)',3:'rank = rref 裡領導 1 的個數。出現 0 = 1 就無解，有自由變數就無限多解',4:'x₁v₁ + x₂v₂ + x₃v₃ = b，就是解 [v₁ v₂ v₃ | b]',5:'A [v₁ v₂ v₃] = [T(v₁) T(v₂) T(v₃)]，右邊乘上 [v₁ v₂ v₃] 的反矩陣就是 A',6:'proj = (v·u / u·u) u，u 是直線的方向',7:'ref = 2 proj − v',8:'第一列 cos、−sin，第二列 sin、cos',9:'第 i 列和第 j 行做內積；(m×n)(n×p) = m×p',10:'切成小塊，把小塊當成數字一樣乘：A₁₁B₁₁ + A₁₂B₂₁',11:'AB + CB = (A + C) B，先加再乘',12:'每一列都是同一列的倍數 ⇒ rank = 1。ker 只剩一條方程式，im 就是那一直行',13:'要是方陣，而且 rank = n。有零列、兩列成比例就不可逆',14:'a、d 對調，b、c 變號，再除以 ad − bc',15:'[A | I] 一路列運算到 [I | A⁻¹]；左邊變不成 I 就不可逆',16:'[A B; 0 D] 的反矩陣 = [A⁻¹, −A⁻¹BD⁻¹; 0, D⁻¹]。B = 0 就各自求反',17:'解 Ax = 0：先 rref，再設自由變數，每個參數配一個基底向量',18:'rref 裡領導 1 在第幾行，就取原本 A 的第幾行',19:'A 有 n 行：dim ker + dim im = n，dim im 就是 rank',20:'排成矩陣，rank = 向量個數就獨立，這時 ker 只有 0'};
 const SHORT={1:'換列 → 除成 1 → 消成 0',2:'設 s、t',3:'數領導 1',4:'解 [v | b]',5:'[T(v)] 乘 [v] 的反矩陣',6:'(v·u / u·u) u',7:'2 proj − v',8:'cos −sin / sin cos',9:'列 · 行',10:'小塊當數字乘',11:'(A + C) B',12:'rank = 1',13:'rank = n',14:'對調、變號',15:'變成 [I | A⁻¹]',16:'右上是 −A⁻¹BD⁻¹',17:'解 Ax = 0',18:'取 A 的領導行',19:'加起來 = 行數',20:'rank = 向量個數'};
 const PAPER={A5:[21,14.8],B5:[25.7,18.2],A4:[29.7,21],B4:[36.4,25.7]};
-const S={B:120,p:'A4',f:null,ex:3,w:1,v:110,u:'1111111111',H:[2.5,1.25,2.75,1.5,2,3,1.25],seed:7};
+const S={B:120,p:'A4',f:null,ex:3,w:1,v:110,u:'1111111111',T:10,r:1,x3:3,sec:-1,seed:7};
 const areaOf=p=>(PAPER[p][0]-2)*(PAPER[p][1]-2),BASE=sheet(120,areaOf('A4'));let NOW=BASE;
 // ---------- one: the sheet
 const kpEl={};let geo={},cell={},meas={};
@@ -267,33 +280,34 @@ Q.forEach((q,i)=>$('q'+i).onclick=()=>{const u=[...S.u];u[i]=u[i]==='1'?'0':'1';
 $('all').onclick=()=>{S.u='1111111111';two();save()};$('copy').onclick=()=>{S.u=exam(S.v/110,S.w?NOW.ids:[]).y;two();save()};
 $('which').onclick=e=>{const w=e.target.dataset.w;if(w===undefined)return;S.w=+(w>0);if(w>0&&S.ex!==+w){S.ex=+w;S.f=null;msg='';one()}two();save()};
 $('K').oninput=e=>{S.v=+e.target.value;two();save()};
-// ---------- three: the week
-const EX={3:'考英文',5:'考 MCDM',6:'考管理',7:'考線代'},FIX=week([1,1,1,1,1,1,1]),h1=v=>+v.toFixed(2);
-$('R').innerHTML=Array.from({length:7},(_,i)=>`<div><div class="d set" id="d${i}" role="slider" tabindex="0" aria-valuemin="1" aria-valuemax="3" aria-label="第 ${i+1} 天可讀時數"></div></div>`).join('');
-$('F').innerHTML=Array.from({length:7},(_,i)=>`<div><div class="d" id="f${i}"></div><div class="dl">第 ${i+1} 天${EX[i+1]?`<b>${EX[i+1]}</b>`:''}</div></div>`).join('');
-const stack=(day,H)=>{let y=0,o='';for(const [i,x] of day){o+=`<div class="s" style="bottom:${y/3*100}%;height:${x/3*100}%">${x>.3?`<span>${SJ[i].n}${x>=.6?`<br><em>${h1(x)} h</em>`:''}</span>`:''}</div>`;y+=x}if(H-y>.02)o+=`<div class="s w" style="bottom:${y/3*100}%;height:${(H-y)/3*100}%">${H-y>.3?`<span>沒用到</span><em>${h1(H-y)} h</em>`:''}</div>`;return o};
-function three(){const r=week(S.H),tot=S.H.reduce((a,b)=>a+b,0),used=r.y.reduce((a,b)=>a+b,0);
-  S.H.forEach((h,i)=>{$('d'+i).innerHTML=stack(r.day[i],h);$('d'+i).setAttribute('aria-valuenow',h);$('d'+i).setAttribute('aria-valuetext',h+' 小時');$('f'+i).innerHTML=stack(FIX.day[i],h)});
-  $('rZ').textContent=r.z.toFixed(1);$('fZ').textContent=FIX.z.toFixed(1);$('rT').textContent=`這週有 ${h1(tot)} 小時，讀了 ${h1(used)}`;$('fT').textContent=`讀 7 小時，${h1(tot-7)} 小時沒用到`;
-  $('c3').textContent=week([2,2,2,2,2,2,2]).z}
-const setH=(i,v)=>{v=Math.min(3,Math.max(1,Math.round(v*4)/4));if(v!==S.H[i]){S.H[i]=v;three();save()}};
-S.H.forEach((_,i)=>{const e=$('d'+i),at=ev=>{const b=e.getBoundingClientRect();setH(i,(b.bottom-ev.clientY)/b.height*3)};
-  e.onclick=at;e.onpointermove=ev=>{if(ev.pointerType==='mouse'&&ev.buttons===1)at(ev)};
-  e.onkeydown=ev=>{const s={ArrowUp:.25,ArrowRight:.25,ArrowDown:-.25,ArrowLeft:-.25}[ev.key];if(s){ev.preventDefault();setH(i,S.H[i]+s)}}});
-$('draw').onclick=()=>{S.H=S.H.map(()=>Math.round((1+2*Math.random())*4)/4);three();save()};$('full').onclick=()=>{S.H=S.H.map(()=>3);three();save()};
-function many(){let a=S.seed;const rnd=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-  const z=Array.from({length:1000},()=>week(Array.from({length:7},()=>1+2*rnd())).z),lo=24,w=2,n=25,b=Array(n).fill(0);z.forEach(v=>b[Math.min(n-1,Math.floor((v-lo)/w))]++);
-  const top=Math.max(...b),fi=Math.floor((FIX.z-lo)/w),min=Math.min(...z),avg=z.reduce((p,c)=>p+c,0)/1000;
-  $('hist').innerHTML=b.map((v,i)=>i===fi?'<i class="f" style="height:100%"></i>':`<i style="height:${v/top*100}%"></i>`).join('')+`<span class="hlab" style="left:${fi/n*100}%">一次定死，每週都是 ${FIX.z.toFixed(0)}</span>`;
-  $('hx').innerHTML=[24,34,44,54,64,74].map(v=>`<span>${v}</span>`).join('');
-  $('mAvg').textContent=`換 1000 個不同的週：每天重排平均 ${avg.toFixed(1)}，最差的一週也有 ${min.toFixed(1)}。`}
+// ---------- three: study only, no sheet
+const EVEN80=T=>PAGES.map(p=>T*p/194),hm=b=>{const m=b*15,h=Math.floor(m/60);return(h?h+' 小時':'')+(h&&m%60?' ':'')+(m%60?m%60+' 分':'')},capOf=T=>{const A=Math.round(T*.3);return[A,A,T-2*A]};
+function three(){const T=S.T*4,w=WT(S.x3),r=study(T,w,!!S.r),H=capOf(T),p=days(r.b,H),seen=SC.map(()=>0),PX=19,ex=onLast(r.b),even=EVEN80(T);
+  $('tT').textContent=S.T;$('T').value=S.T;$('rule').setAttribute('aria-pressed',!!S.r);$('ex3').setAttribute('aria-pressed',S.x3===4);
+  $('zS').textContent=r.z.toFixed(1)+' 分';
+  $('zT').textContent=`照講義頁數平均讀是 ${total(even,w).toFixed(1)} 分。`+(S.x3===3?`拿沒看過的 114-1 來考：${ex.toFixed(1)} 分，平均讀 ${onLast(even).toFixed(1)} 分。`:`114-1 已經算進配分，拿它來考是 ${ex.toFixed(1)} 分，只能參考。`);
+  const miss=SC.filter((c,i)=>!r.b[i]).map(c=>c.k),more=SC.map((c,i)=>[r.b[i]-c.l,c]).sort((a,b)=>b[0]-a[0])[0][1];
+  $('h3').innerHTML=miss.length?`跳過 ${miss.join('、')}，<wbr>114-1 只剩 ${ex.toFixed(0)} 分`:`先每節讀過一遍，<wbr>再加強${more.n}`;
+  $('days').innerHTML=p.map((d,t)=>{let y=0;return`<div><div class="dh"><b>考前第 ${3-t} 天</b>${hm(H[t])}</div><div class="dy" style="height:${Math.max(...H)*PX}px">`+d.map((v,i)=>{if(!v)return'';
+      const c=SC[i],one=Math.max(0,Math.min(c.l-seen[i],v)),pc=one/v*100,ro=Math.max(one,v-one)*PX,pad=one&&one<v?(one>v-one?`0 2px ${(v-one)*PX}px`:`${one*PX}px 2px 0`):'';seen[i]+=v;const o=`<button class="b ${ro>=42?'two':v>1?'s2':'s1'}" data-i="${i}" aria-pressed="${S.sec===i}" aria-label="${c.k} ${c.n}，讀 ${hm(v)}" style="top:${y}px;height:${v*PX}px;${pad?`padding:${pad};`:''}background-image:linear-gradient(#fff ${pc}%,var(--yel) ${pc}%)"><b>${c.k} ${c.n}</b><em>${hm(v)}</em></button>`;y+=v*PX;return o}).join('')+'</div></div>'}).join('');
+  const k=S.sec,c=SC[k];$('sec').textContent=c&&r.b[k]?`${c.k} ${c.n}：配分 ${+w[k].toFixed(1)} 分，讀 ${hm(r.b[k])}，拿得到 ${(w[k]*share(c,r.b[k])).toFixed(1)} 分。再多 15 分鐘，只多 ${(w[k]*(share(c,r.b[k]+1)-share(c,r.b[k]))).toFixed(1)} 分。`:miss.length?`沒排到：${miss.join('、')}。`:'點一格，看那一節配幾分、讀了拿得到幾分。';
+  $('c3').textContent=study(40,WT(3)).z.toFixed(1)}
+$('days').onclick=e=>{const b=e.target.closest('.b');if(!b)return;const i=+b.dataset.i;S.sec=S.sec===i?-1:i;three();$('days').querySelector(`[data-i="${i}"]`)?.focus()};
+$('T').oninput=e=>{S.T=+e.target.value;three();later();save()};
+$('rule').onclick=()=>{S.r=+!S.r;S.sec=-1;three();many();save()};$('ex3').onclick=()=>{S.x3=S.x3===3?4:3;S.sec=-1;three();many();save()};
+let lt;const later=()=>{clearTimeout(lt);lt=setTimeout(many,160)};
+function many(){let a=S.seed;const rnd=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},sp=SPAN(S.x3),T=S.T*4;
+  const z=Array.from({length:1000},()=>study(T,to100(sp.map(([a,b])=>a+(b-a)*rnd())),!!S.r).z),min=Math.min(...z),max=Math.max(...z),avg=z.reduce((p,c)=>p+c,0)/1000,w=max-min>4?.5:.25,lo=Math.floor(min/w)*w,n=Math.max(1,Math.floor((max-lo)/w)+1),b=Array(n).fill(0);
+  z.forEach(v=>b[Math.min(n-1,Math.floor((v-lo)/w))]++);const top=Math.max(...b);
+  $('hist').innerHTML=b.map(v=>`<i style="height:${v/top*100}%"></i>`).join('');$('hx').innerHTML=`<span>${lo} 分</span><span>${lo+n*w} 分</span>`;
+  $('mAvg').textContent=`配分在歷年最低到最高之間變動 1000 次：最佳分數平均 ${avg.toFixed(1)}，最差也有 ${min.toFixed(1)}。`}
 $('k1').onclick=()=>{S.seed=Math.floor(Math.random()*1e9);many();save()};
 // ---------- state survives a new version of the page
-const keep=()=>({B:S.B,p:S.p,ex:S.ex,w:S.w,v:S.v,u:S.u,H:S.H,seed:S.seed}),hot=self.claude?.hot;let n=0;
+const keep=()=>({B:S.B,p:S.p,ex:S.ex,w:S.w,v:S.v,u:S.u,T:S.T,r:S.r,x3:S.x3,seed:S.seed}),hot=self.claude?.hot;let n=0;
 function save(){}
 hot?.snapshot?.(keep);
-const start=d=>{if(d&&d.H?.length===7&&PAPER[d.p]&&/^[01]{10}$/.test(d.u||'')&&RANGE[d.ex])Object.assign(S,d);one();two();three();many()};
-start(null);hot?.ready?.(d=>{if(d&&d.H)start(d)});
+const start=d=>{if(d&&d.T>=5&&d.T<=15&&SPAN(d.x3||3)&&PAPER[d.p]&&/^[01]{10}$/.test(d.u||'')&&RANGE[d.ex])Object.assign(S,d);one();two();three();many()};
+start(null);hot?.ready?.(d=>{if(d&&d.T)start(d)});
 {let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;one();two()}})}
 }
 </script>
