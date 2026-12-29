@@ -39,7 +39,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:38px;border:0;border-radiu
 .lay{--c:calc(100cqw/36.6);height:calc(25.9*var(--c));display:grid;place-items:start center}
 .paper{position:relative;width:calc(var(--L)*var(--c));height:calc(var(--S)*var(--c));background:repeating-linear-gradient(#fff 0 calc(.8*var(--c) - 1px),#d9def5 calc(.8*var(--c) - 1px) calc(.8*var(--c)));box-shadow:calc(.5*var(--c)) calc(.5*var(--c)) 0 color-mix(in srgb,var(--red) 74%,#000);transition:width .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1)}
 .ink{position:absolute;inset:var(--c)}
-.kp{position:absolute;border:1.5px solid var(--ink);margin:0 -1.5px -1.5px 0;background:#fff;color:var(--ink);font:15px/1.34 Iansui,"LXGW WenKai TC","Klee One","DFKai-SB","BiauKai","Noto Sans TC",cursive;padding:2px 7px;overflow:hidden;cursor:pointer;transition:left .6s,top .6s,width .6s,height .6s;box-sizing:content-box;box-sizing:border-box}
+.kp{position:absolute;border:1.5px solid var(--ink);margin:0 -1.5px -1.5px 0;background:#fff;color:var(--ink);font:15px/1.34 Iansui,"LXGW WenKai TC","Klee One","DFKai-SB","BiauKai","Noto Sans TC",cursive;padding:2px 7px;overflow:hidden;cursor:pointer;transition:left .3s,top .3s,width .3s,height .3s;box-sizing:content-box;box-sizing:border-box}
 .kp b{font-weight:400;font-size:1.13em;background:linear-gradient(var(--hl,#ffe23d) 0 0) 0 60%/var(--f,0%) 78% no-repeat;transition:background-size .8s}.kp.new{animation:write 1.1s .35s both steps(26)}
 @keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 #blank{position:absolute;inset-inline:0;bottom:0;display:grid;place-content:center;text-align:center;color:#4c4f5c;font-size:15px;line-height:1.3;transition:top .6s}#blank .num{font-size:clamp(24px,5cqw,44px);color:#17181d;display:block}
@@ -50,7 +50,7 @@ button[aria-pressed=true]{background:#fff;color:var(--red)}#which button[aria-pr
 @media(max-width:900px){.desk{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.side{display:contents}.left{order:3;margin:0}.lay{place-items:center}.desk h1{margin:0}.ctl{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}}
 @container(max-width:560px){.lay{--c:calc(100cqw/25.9);height:calc(36.6*var(--c))}.paper{width:calc(var(--S)*var(--c));height:calc(var(--L)*var(--c))}.kp{font-size:13px;padding:1px 4px;line-height:1.22}.kp b{font-size:1em}}
 @container(min-width:561px) and (max-width:700px){.kp{font-size:13px;padding:1px 5px}}
-.kp u{text-decoration:none}.kp.nofit u{display:none}
+.kp.probe{visibility:hidden;pointer-events:none;transition:none;left:0;top:0}.lay{position:relative}.kp u{text-decoration:none}.kp.nofit u{display:none}
 </style>
 <section id="one">
   <div id="used"></div>
@@ -195,17 +195,30 @@ const PAPER={A5:[21,14.8],B5:[25.7,18.2],A4:[29.7,21],B4:[36.4,25.7]};
 const S={B:120,p:'A4',f:null,ex:3,w:1,v:110,u:'1111111111',H:[2.5,1.25,2.75,1.5,2,3,1.25],seed:7};
 const areaOf=p=>(PAPER[p][0]-2)*(PAPER[p][1]-2),BASE=sheet(120,areaOf('A4'));let NOW=BASE;
 // ---------- one: the sheet
-let fitT,shownOnce=0;const kpEl={},fit=()=>{const Z=innerWidth<620?[14,13]:[15,14,13];for(const i of shown){const e=kpEl[i],u=e.querySelector('u'),ok=()=>e.scrollHeight<=e.clientHeight+1&&e.scrollWidth<=e.clientWidth+1;let done=false;e.classList.remove('nofit');
-  for(const t of [NOTE[i],SHORT[i]]){u.textContent=t;for(const z of Z){e.style.fontSize=z+'px';if(done=ok())break}if(done)break}
-  if(!done)e.classList.add('nofit')}};let shown=new Set(BASE.ids),msg='';
+const kpEl={};let geo={},cell={},meas={};
+// a hidden cell with the target size decides which text fits, so nothing is measured halfway through a move
+const probe=document.createElement('div');probe.className='kp probe';probe.setAttribute('aria-hidden','true');probe.innerHTML='<b></b> <u></u>';$('paper').parentElement.append(probe);
+const Z=()=>geo.tall?[14,13,12]:[15,14,13],fit=()=>{for(const i of shown){const e=kpEl[i],u=e.querySelector('u'),[w,h]=cell[i],pu=probe.lastChild;probe.style.width=w-1+'px';probe.style.height=Math.floor(h)+'px';probe.firstChild.textContent=KP[i-1].name;
+  let done=false;for(const t of [NOTE[i],SHORT[i],'']){pu.textContent=t;for(const z of t?Z():[...Z(),11]){probe.style.fontSize=z+'px';if(done=probe.scrollHeight<=probe.clientHeight&&probe.scrollWidth<=probe.clientWidth)break}if(done)break}
+  u.textContent=pu.textContent;e.style.fontSize=probe.style.fontSize;e.classList.toggle('nofit',!u.textContent)}};
+const cv=document.createElement('canvas').getContext('2d'),wide=t=>{if(!meas[t]){cv.font='100px '+getComputedStyle(probe).fontFamily;meas[t]=cv.measureText(t).width/100}return meas[t]};
+// how well one key point reads in a w x h cell: 0 full note, 1 short note, 5 name only, 300 the name is cut off
+const reads=(i,w,h)=>{const z=Z().at(-1),p=geo.tall?11:17,lh=geo.tall?1.22:1.34,b=geo.tall?1:1.13,n=wide(KP[i-1].name)*b,W=w-p,H=h-(geo.tall?5:7),ok=x=>{const l=x*z<=W?1:Math.ceil((x*1.02+.9)*z/W);return W>z*2.2&&(b+l-1)*lh*z<=H};
+  return ok(n+.3+wide(NOTE[i]))?0:ok(n+.3+wide(SHORT[i]))?.6:ok(n)?4:300};
+// split the chosen points into rows: every cell keeps its true area, units stay together when the text still fits
+const rowsOf=(it,W,c)=>{const n=it.length,best=[0],cut=[0];for(let j=1;j<=n;j++){best[j]=1/0;let a=0;for(let i=j-1;i>=0;i--){a+=it[i].a;const h=a*c*c/W;let q=0;for(let k=i;k<j;k++){const w=it[k].a/a*W;q+=reads(it[k].id,w,h)+(w<h?2*(h/w-1):0)+(geo.tall||w>=112?0:.8);if(k>i&&it[k].u!==it[k-1].u)q+=.9}if(i&&it[i].u===it[i-1].u)q+=.7;if(best[i]+q<best[j]){best[j]=best[i]+q;cut[j]=i}}}
+  const R=[];for(let j=n;j;j=cut[j])R.unshift(it.slice(cut[j],j));return{R,q:best[n]}};
+let shown=new Set(BASE.ids),msg='';
 $('papers').innerHTML=Object.entries(PAPER).map(([n,[l,s]])=>`<label><input type="radio" name="paper" id="p${n}" value="${n}" ${n===S.p?'checked':''}><i style="--l:${l};--s:${s}"></i>${n}</label>`).join('');
 for(const k of KP){const e=document.createElement('div');e.className='kp';e.tabIndex=0;e.setAttribute('role','button');e.dataset.i=k.id;e.setAttribute('aria-label',k.name+'：'+NOTE[k.id]);e.innerHTML=`<b>${k.name}</b> <u>${NOTE[k.id]}</u>`;e.style.display='none';$('ink').append(e);kpEl[k.id]=e}
 function one(){
   const P=areaOf(S.p),VAL=MID(S.ex),r=NOW=sheet(S.B,P,VAL),ids=new Set(r.ids),left=S.B-r.t,free=1-r.a/P,pc=v=>(v*100).toFixed(3)+'%';
   $('paper').style.setProperty('--L',PAPER[S.p][0]);$('paper').style.setProperty('--S',PAPER[S.p][1]);
-  const tall=$('paper').parentElement.clientWidth<=560,iw=PAPER[S.p][+tall]-2,rw=Math.min(tall?19:27.7,iw)/iw;
-  let y=0;for(let u=0;u<5;u++){const it=r.ids.filter(i=>i>4*u&&i<=4*u+4).map(i=>KP[i-1]),a=it.reduce((n,i)=>n+i.a,0),h=a/P/rw;let x=0;
-    for(const i of it){const e=kpEl[i.id],fresh=!shown.has(i.id);if(fresh){e.style.transition='none'}Object.assign(e.style,{display:'',left:pc(x*rw),top:pc(y),width:`calc(${pc(i.a/a*rw)} + 1.5px)`,height:`calc(${pc(h)} + 1.5px)`});if(fresh){e.classList.remove('new');void e.offsetWidth;e.classList.add('new');e.style.transition=''}x+=i.a/a}y+=h}
+  const zw=$('paper').parentElement.clientWidth,tall=zw<=560,iw=PAPER[S.p][+tall]-2,full=Math.min(tall?19:27.7,iw),c=zw/(tall?25.9:36.6),kp=r.ids.map(i=>({...KP[i-1],u:Math.floor((i-1)/4)}));geo={tall};cell={};
+  // a few points on a small screen: draw the block a little narrower so the rows are tall enough to write in
+  let pick;for(const f of [1,.93,.86,.79,.72]){if(r.a/(full*f*(P/iw))>1)break;const t=rowsOf(kp,full*f*c,c);t.q+=(1-f)*80;if(!pick||t.q<pick.q)pick={...t,f}}
+  const rw=full*pick.f/iw,W=iw*rw*c;let y=0;for(const it of pick.R){const a=it.reduce((n,i)=>n+i.a,0),h=a/P/rw;let x=0;
+    for(const i of it){const e=kpEl[i.id],fresh=!shown.has(i.id);cell[i.id]=[i.a/a*W+1.5,a*c*c/W+1.5];if(fresh){e.style.transition='none'}Object.assign(e.style,{display:'',left:pc(x*rw),top:pc(y),width:`calc(${pc(i.a/a*rw)} + 1.5px)`,height:`calc(${pc(h)} + 1.5px)`});if(fresh){e.classList.remove('new');void e.offsetWidth;e.classList.add('new');e.style.transition=''}x+=i.a/a}y+=h}
   for(const k of KP){const e=kpEl[k.id];if(!ids.has(k.id)){e.style.display='none';e.classList.remove('new')}e.style.setProperty('--f',S.f&&S.f[k.id]?S.f[k.id]/10+'%':'0%')}
   shown=ids;
   $('blank').style.top=pc(y);$('blank').style.visibility=y<.88?'visible':'hidden';$('blank').innerHTML=`空白<span class="num">${Math.round(P-r.a)} cm²</span>`;
@@ -215,14 +228,14 @@ function one(){
   $('h1').innerHTML=(free<.05?`紙寫滿了，還剩 ${left} 分鐘`:left>=15?`紙還空著 ${f}%，也還剩 ${left} 分鐘`:`紙還空著 ${f}%，時間只剩 ${left} 分鐘`).replace(/，.*/,m=>m.replace(/ /g,'\u00a0').replace('，','，<wbr>'));
   $('tB').textContent=S.B;$('B').value=S.B;$('p'+S.p).checked=true;
   const out=KP.filter(k=>!ids.has(k.id)),nm=a=>a.map(i=>KP[i-1].name).join('、'),add=r.ids.filter(i=>!BASE.ids.includes(i)),gone=BASE.ids.filter(i=>!ids.has(i)),
-    full=S.B>120&&near(r.z,sheet(240,P,VAL).z),got=KP.reduce((n,k)=>n+(ids.has(k.id)?k.e[3]:0),0);
-  $('say').textContent=msg||(S.p==='A5'?`A5 太小，換成紙卡住了：少寫：${nm(gone)}。`:full?`多寫了${nm(add)}。再給時間也沒用，剩下的${S.ex===3?'前三份期中都沒考過':'不是沒考過，就是單元面積滿了'}。`:S.B>120?`多給時間，多寫了${nm(add)}。`:S.B<120?`時間變少，只寫得完 ${r.ids.length} 個，紙空得更多。`:S.ex===4?`114-1 出了新題型，換上${nm(add)}。拿去考 114-1，原本顧到 67 分，現在 ${got} 分。`:S.p==='B4'?'紙大了一半，小抄一個字都沒多。':S.p==='B5'?'換成更小的 B5，原本的 12 個重點還是全部寫得下。':'線性代數期中考的小抄。紅色是用掉的時間，重點照真實比例畫，點一格看完整筆記。');
+    maxed=S.B>120&&near(r.z,sheet(240,P,VAL).z),got=KP.reduce((n,k)=>n+(ids.has(k.id)?k.e[3]:0),0);
+  $('say').textContent=msg||(S.p==='A5'?`A5 太小，換成紙卡住了：少寫：${nm(gone)}。`:maxed?`多寫了${nm(add)}。再給時間也沒用，剩下的${S.ex===3?'前三份期中都沒考過':'不是沒考過，就是單元面積滿了'}。`:S.B>120?`多給時間，多寫了${nm(add)}。`:S.B<120?`時間變少，只寫得完 ${r.ids.length} 個，紙空得更多。`:S.ex===4?`114-1 出了新題型，換上${nm(add)}。拿去考 114-1，原本顧到 67 分，現在 ${got} 分。`:S.p==='B4'?'紙大了一半，小抄一個字都沒多。':S.p==='B5'?'換成更小的 B5，原本的 12 個重點還是全部寫得下。':'線性代數期中考的小抄。紅色是用掉的時間，重點照真實比例畫，點一格看完整筆記。');
   $('ex4').setAttribute('aria-pressed',S.ex===4);
   const min=Math.min(...out.map(k=>k.t));
   $('left').innerHTML=out.length?`<b>沒寫上去的，最快也要 ${min} 分鐘：</b>`+out.map(k=>`<span>${k.name}　${k.t} 分${VAL[k.id-1]?'':'，沒考過'}</span>`).join(''):'';
-  $('c1').textContent=BASE.z.toFixed(1);clearTimeout(fitT);fitT=setTimeout(fit,shownOnce?680:0);shownOnce=1}
+  $('c1').textContent=BASE.z.toFixed(1);fit()}
 const tell=e=>{const k=e.target.closest('.kp');if(k)$('say').textContent=KP[k.dataset.i-1].name+'：'+NOTE[k.dataset.i]};$('ink').onclick=tell;$('ink').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tell(e)}};
-document.fonts?.ready.then(()=>fit());document.fonts?.addEventListener?.('loadingdone',()=>fit());
+for(const f of [document.fonts?.ready])f?.then(()=>{meas={};one()});document.fonts?.addEventListener?.('loadingdone',()=>{meas={};one()});
 $('papers').onchange=e=>{S.p=e.target.value;msg='';S.f=null;one();two();save()};
 $('B').oninput=e=>{S.B=+e.target.value;msg='';S.f=null;one();two();save()};
 $('plus').onclick=()=>{S.B=Math.min(180,S.B+15);msg='';S.f=null;one();two();save()};
