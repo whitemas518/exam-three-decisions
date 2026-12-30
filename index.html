@@ -89,11 +89,11 @@ button[aria-pressed=true]{background:#fff;color:var(--red)}#which button[aria-pr
 </style>
 <section id="two">
   <div class="intro"><h2 id="h2"></h2>
-  <p>模擬考用 114-1 期中考，180 分鐘、100 分，考前沒有複習，帶的就是上面那張小抄。先把 10 題寫完，剩下的時間重算一次。方塊的寬是分鐘，高是每分鐘得分，所以<b>面積就是分數</b>。<i class="key" style="background:var(--blue)"></i>查小抄，<i class="key" style="background:var(--grey)"></i>小抄沒寫到、憑印象，<i class="key" style="background:var(--yel);outline:1.5px solid var(--line)"></i>驗算多拿的分數。</p></div>
+  <p>模擬考用 114-1 期中考，180 分鐘、100 分，考前沒有複習，帶的就是上面那張小抄。先把 10 題寫完，剩下的時間重算一次。方塊的寬是分鐘，高是每分鐘得分，所以<b>面積就是分數</b>。得分是估的：沒讀書憑印象大約 37 分。<i class="key" style="background:var(--blue)"></i>查小抄，<i class="key" style="background:var(--grey)"></i>小抄沒寫到、憑印象，<i class="key" style="background:var(--yel);outline:1.5px solid var(--line)"></i>驗算多拿的分數。</p></div>
   <div class="hall"><div class="bell"><span class="num">180</span>分鐘，鐘響</div>
-    <div class="lane"><div class="lh"><b id="aName">照題號一路驗算</b><span class="num" id="aZ">84.5</span><span id="aT"></span></div><div class="bar" id="A" aria-hidden="true"></div></div>
+    <div class="lane"><div class="lh"><b id="aName">照題號一路驗算</b><span class="num" id="aZ">62.25</span><span id="aT"></span></div><div class="bar" id="A" aria-hidden="true"></div></div>
     <div class="panel"><div class="chips" id="chips" role="group" aria-label="每一題要不要驗算，點一下就換"></div></div>
-    <div class="lane"><div class="lh"><b>模型：加分最快的先驗算</b><span class="num" id="mZ">86.5</span><span id="mT"></span></div><div class="bar" id="M" aria-hidden="true"></div></div>
+    <div class="lane"><div class="lh"><b>模型：加分最快的先驗算</b><span class="num" id="mZ">63.5</span><span id="mT"></span></div><div class="bar" id="M" aria-hidden="true"></div></div>
     <div class="panel" style="padding-top:22px"><div class="set">
       <div><b>帶哪張小抄進場</b><div class="row" id="which"><button data-w="0">不帶</button><button data-w="3">前三份考古題做的</button><button data-w="4">加入 114-1 的</button></div></div>
       <label for="K"><b>不看小抄，寫完一份要 <span class="num" id="tK">110</span> 分鐘</b><input type="range" id="K" min="90" max="160" step="5" value="110"></label></div>
@@ -140,11 +140,11 @@ button[aria-pressed=true]{background:#fff;color:var(--red)}#which button[aria-pr
 <section id="data"><h2 style="font-size:28px">數字從哪來</h2>
   <table class="stack"><thead><tr><th>情境</th><th>這一頁解出來</th><th>GAMS 的答案</th><th>GAMS 1000 組：平均、最差</th></tr></thead><tbody>
   <tr><td data-l="情境">一　小抄</td><td data-l="這一頁" id="c1"></td><td data-l="GAMS">47.1</td><td data-l="1000 組">47.2、36.8</td></tr>
-  <tr><td data-l="情境">二　考試</td><td data-l="這一頁" id="c2"></td><td data-l="GAMS">86.5</td><td data-l="1000 組">86.4、84</td></tr>
+  <tr><td data-l="情境">二　考試</td><td data-l="這一頁" id="c2"></td><td data-l="GAMS">63.5</td><td data-l="1000 組">63.5、62.3</td></tr>
   <tr><td data-l="情境">三　讀書（10 小時）</td><td data-l="這一頁" id="c3"></td><td data-l="GAMS">87.5</td><td data-l="1000 組">87.7、86.8</td></tr></tbody></table>
   <p>三個模型都在瀏覽器裡重新求解，不是播放錄好的結果。每次抽到的參數不同，1000 次的結果會和 GAMS 差一點。</p>
   <p>重點來自線性代數講義第 1 章到 3.3 節。價值 = 111-1、113-1、113-2 期中考配分的中間值 × 看小抄能多拿幾成；加入 114-1 時改用四份。小抄每個單元最多 90 cm²，換紙時不變。</p>
-  <p>配分照考卷。看小抄多拿幾成、面積、整理時間、每題得分和驗算的加分都是估的，還要組員確認。作答時間用實際考 114-1 的 100 到 120 分鐘校正；考試不能用計算機，所以驗算當作從頭重寫一次。</p>
+  <p>配分照考卷。看小抄多拿幾成、面積、整理時間、每題得分和驗算的加分都是估的，還要組員確認。作答時間用實際考 114-1 的 100 到 120 分鐘校正；考試不能用計算機，所以驗算當作從頭重寫一次。沒有複習的人，憑印象大約 37 分；看小抄的幫助只算五成半，驗算能抓到的錯只算一半。</p>
   <p>情境三把每一題對到講義的小節，配分用三份期中考最低和最高的中間值。同一節讀越久，多拿的分數越少；每節要讀多久照講義頁數估，常卡住的 1.2、2.4、3.1 多算五成。起點是組員的估計：沒讀大約 37 分，照頁數平均讀 10 小時大約 80 分。</p>
   <p>這裡假設考試准許每人帶一張自己整理的參考資料。</p></section>
 <script>
@@ -173,10 +173,10 @@ function sheet(B,P,V){
   const s=ids.map(i=>KP[i-1]);return{ids,z,t:s.reduce((n,i)=>n+i.t,0),a:s.reduce((n,i)=>n+i.a,0)}}
 // scenario 2
 // memory points, sheet points, minutes from memory, minutes with the sheet, look-up minutes, points from checking, key points needed
-const Q=[['rank',2,6.5,19,17,1.5,2.5,[3]],['im',2.5,8,6,4,1,.5,[18]],['ker',2,8,8,7,2,1.5,[17]],['AB + CB',4.5,7,10,8,1,1,[11]],['T 的矩陣',4.5,8.5,13,11,2,2.5,[5]],['T 的 ker',2,8,10,9,1.5,1.5,[17]],['T 的 im',3,9,4,3,1,.5,[18]],['反矩陣',3,7.5,17,12,2.5,2.5,[16]],['線性獨立',3.5,7.5,10,9,1,2.5,[20]],['投影、反射',6.5,12,13,9,1.5,2,[6,7]]].map(([n,pm,pc,tm,tc,c,g,need],i)=>({id:i+1,n,pm,pc,tm,tc,c,g,need}));
+const Q=[['rank',2.5,4.5,19,17,1.5,1.25,[3]],['im',2.5,5.5,6,4,1,.25,[18]],['ker',2.5,5.5,8,7,2,.75,[17]],['AB + CB',5,6,10,8,1,.5,[11]],['T 的矩陣',4.5,6.5,13,11,2,1.25,[5]],['T 的 ker',2.5,5.5,10,9,1.5,.75,[17]],['T 的 im',3.5,6.5,4,3,1,.25,[18]],['反矩陣',3.5,5.5,17,12,2.5,1.25,[16]],['線性獨立',4,6,10,9,1,1.25,[20]],['投影、反射',6.5,9.5,13,9,1.5,1,[6,7]]].map(([n,pm,pc,tm,tc,c,g,need],i)=>({id:i+1,n,pm,pc,tm,tc,c,g,need}));
 // f = writing speed (1 = 110 minutes without a sheet); checking means working the question out again
 const optOf=(q,mode,f)=>mode==='c'?{p:q.pc,t:q.tc*f+q.c}:mode==='m'?{p:q.pm,t:q.tm*f}:{p:0,t:0},chk=(q,f)=>q.tc*f;
-function exam(f,ids,D=180){ // exact: score DP (half points) keeping the least time for every score
+function exam(f,ids,D=180){ // exact: score DP (steps of a quarter point) keeping the least time for every score
   let map=new Map([[0,{t:0,m:'',y:''}]]);
   for(const q of Q){const can=q.need.every(i=>ids.includes(i)),nx=new Map();for(const [p,s] of map)for(const m of ['c','m','n']){if(m==='c'&&!can)continue;const o=optOf(q,m,f);
     for(const y of m==='n'?[0]:[0,1]){const P=p+2*(o.p+y*q.g),T=s.t+o.t+y*chk(q,f);if(T>D+1e-9)continue;const e=nx.get(P);if(!e||T<e.t-1e-9)nx.set(P,{t:T,m:s.m+m,y:s.y+y})}}map=nx}
@@ -256,7 +256,7 @@ $('reset1').onclick=()=>{S.B=120;S.p='A4';S.ex=3;S.f=null;msg='';one();two();sav
 $('ex4').onclick=()=>{S.ex=S.ex===4?3:4;S.f=null;msg='';one();two();save()};
 $('shake').onclick=()=>{const c={},P=areaOf(S.p),N=P<428?120:1000;for(let n=0;n<N;n++){const V=RANGE[S.ex].map(([a,b])=>a+(b-a)*Math.random());for(const i of sheet(S.B,P,V).ids)c[i]=(c[i]||0)+1}for(const i in c)c[i]=c[i]*1000/N;S.f=c;const all=Object.values(c).filter(v=>near(v,1000)).length;msg=`螢光筆越長，越常被選到。整條畫滿的 ${all} 個，${N} 次都選到，先寫它們。`;one()};
 // ---------- two: the exam
-const MAXT=220,TOP=2.6,f1=v=>+v.toFixed(1),hasQ=q=>S.w&&q.need.every(i=>NOW.ids.includes(i));
+const MAXT=220,TOP=1.9,f1=v=>+v.toFixed(1),hasQ=q=>S.w&&q.need.every(i=>NOW.ids.includes(i));
 for(const id of ['A','M'])$(id).innerHTML=Q.concat(Q).map(q=>`<div class="q"><b><s>q</s>${q.id}</b><i></i></div>`).join('');
 $('chips').innerHTML=Q.map((q,i)=>`<button id="q${i}"></button>`).join('');
 function lane(id,modes,order){const f=S.v/110,el=$(id).children,LW=$(id).clientWidth,LH=$(id).clientHeight,late=[];let x=0,z=0,w=0;
